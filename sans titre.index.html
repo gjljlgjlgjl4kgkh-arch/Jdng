@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAT — مونتاج · صور مصغرة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--black:#080A0D;
+--dark:#0E1117;
+--panel:#131820;
+--border:rgba(255,255,255,0.07);
+--red:#E63946;
+--red-dim:rgba(230,57,70,0.15);
+--orange:#FF6B35;
+--white:#F0F4FF;
+--muted:rgba(240,244,255,0.45);
+--faint:rgba(240,244,255,0.12);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Tajawal',sans-serif;
+background:var(--black);
+color:var(--white);
+overflow-x:hidden;
+cursor:none;
+}
+
+/* CURSOR */
+#cursor{
+position:fixed;width:12px;height:12px;
+background:var(--red);
+border-radius:50%;
+pointer-events:none;
+z-index:9999;
+transform:translate(-50%,-50%);
+}
+#cursor-ring{
+position:fixed;width:36px;height:36px;
+border:1px solid rgba(230,57,70,0.5);
+border-radius:50%;
+pointer-events:none;
+z-index:9998;
+transform:translate(-50%,-50%);
+}
+
+/* NAV */
+nav{
+position:fixed;top:0;left:0;right:0;
+display:flex;justify-content:space-between;
+align-items:center;
+padding:1rem 2rem;
+background:rgba(8,10,13,0.85);
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--border);
+z-index:1000;
+}
+
+.logo{
+font-family:'Bebas Neue';
+font-size:2rem;
+}
+
+.logo span{color:var(--red);}
+
+.nav-links{
+display:flex;
+gap:20px;
+}
+
+.nav-links a{
+color:var(--muted);
+text-decoration:none;
+font-size:.9rem;
+}
+
+/* HERO */
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:6rem 2rem;
+}
+
+.hero h1{
+font-family:'Bebas Neue';
+font-size:5rem;
+}
+
+.hero h1 span{color:var(--red);}
+
+.hero p{
+max-width:600px;
+margin-top:20px;
+color:var(--muted);
+}
+
+/* BUTTON */
+.btn{
+margin-top:30px;
+padding:12px 30px;
+background:var(--red);
+color:white;
+text-decoration:none;
+font-weight:bold;
+border-radius:4px;
+}
+
+/* SECTION */
+section{padding:80px 30px;}
+
+h2{
+font-family:'Bebas Neue';
+font-size:3rem;
+margin-bottom:20px;
+}
+
+h2 span{color:var(--red);}
+
+.card{
+background:var(--panel);
+padding:20px;
+border:1px solid var(--border);
+border-radius:6px;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+<div class="logo">KAT <span>•</span></div>
+<div class="nav-links">
+<a href="#">الرئيسية</a>
+<a href="#services">خدماتنا</a>
+<a href="#portfolio">أعمالنا</a>
+<a href="#pricing">الأسعار</a>
+<a href="#contact">تواصل</a>
+</div>
+</nav>
+
+<section class="hero">
+<h1>مونتاج <span>يشعل</span> المشاهدات</h1>
+<p>
+نحوّل مقاطعك الخام إلى محتوى احترافي يرفع التفاعل ويزيد نسبة النقر (CTR) بشكل قوي.
+</p>
+<a class="btn" href="#pricing">ابدأ الآن</a>
+</section>
+
+<section id="services">
+<h2>خدمات <span>إبداعية</span></h2>
+
+<div class="card">مونتاج يوتيوب احترافي</div>
+<div class="card">صور مصغرة عالية CTR</div>
+<div class="card">ريلز وتيك توك</div>
+<div class="card">هوية قنوات كاملة</div>
+</section>
+
+<section id="portfolio">
+<h2>أعمال <span>نفخر بها</span></h2>
+
+<div class="card">مشروع مونتاج +1M مشاهدة</div>
+<div class="card">تصميم Thumbnail CTR 18%</div>
+<div class="card">ريلز فيروسي 2M مشاهدة</div>
+</section>
+
+<section id="pricing">
+<h2>الباقات</h2>
+
+<div class="card">Starter - مناسب للمبتدئين</div>
+<div class="card">Pro - الأكثر طلباً</div>
+<div class="card">Elite - احترافي كامل</div>
+</section>
+
+<section id="contact">
+<h2>تواصل <span>معنا</span></h2>
+
+<div class="card">
+واتساب: +212 600 000 000
+</div>
+</section>
+
+<script>
+const cursor=document.getElementById("cursor");
+const ring=document.getElementById("cursor-ring");
+
+document.addEventListener("mousemove",(e)=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+ring.style.left=e.clientX+"px";
+ring.style.top=e.clientY+"px";
+});
+</script>
+
+</body>
+</html>
